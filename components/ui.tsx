@@ -22,8 +22,8 @@ export const Stars = () => (
 )
 
 // New tab, as on the current site: the Ads conversion is measured that way.
-export const Book = ({ id, className = 'btn', children, label }: { id?: string; className?: string; children: ReactNode; label?: string }) => (
-  <a className={className} href={book(id)} target="_blank" rel="noopener" aria-label={label}>{children}</a>
+export const Book = ({ id, className = 'btn', children, label, choice }: { id?: string; className?: string; children: ReactNode; label?: string; choice?: 'chosen' | 'default' }) => (
+  <a className={className} href={book(id)} target="_blank" rel="noopener" aria-label={label} data-choice={choice}>{children}</a>
 )
 
 /** data-phone-* let Google's forwarding number replace the studio number for ad visitors. */

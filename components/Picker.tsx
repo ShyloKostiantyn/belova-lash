@@ -43,13 +43,13 @@ export function PickPhoto() {
 const label = (s: { short: string; refill?: boolean }) => `Book ${s.short}${s.refill ? ' refill' : ''}`
 
 export function PickPanel() {
-  const { i, v, look, item, pick } = usePick()
+  const { i, v, look, item, touched, pick } = usePick()
   const sale = OFFER && !item.refill
   return (
     <div className="pk">
       <div className="chips" role="group" aria-label="Choose a service">
         {LOOKS.map((l, n) => (
-          <button key={l.key} type="button" aria-pressed={n === i} onClick={() => pick(n)}>
+          <button key={l.key} type="button" data-service={l.items[0].id} aria-pressed={n === i} onClick={() => pick(n)}>
             <b>{l.chip}</b><span>{new Set(l.items.map(x => x.price)).size > 1 ? 'from ' : ''}${Math.min(...l.items.map(x => x.price))}</span>
           </button>
         ))}
@@ -57,7 +57,7 @@ export function PickPanel() {
       <div className="pk-row">
         {look.items.length > 1
           ? <div className="vars" role="group" aria-label={`${look.chip} options`}>{look.items.map((x, n) => (
-              <button key={x.id} type="button" aria-pressed={n === v} onClick={() => pick(i, n)}>{x.short}</button>
+              <button key={x.id} type="button" data-service={x.id} aria-pressed={n === v} onClick={() => pick(i, n)}>{x.short}</button>
             ))}</div>
           : <p className="pk-name"><b>{item.name}.</b> {item.text}</p>}
       </div>
@@ -65,7 +65,7 @@ export function PickPanel() {
         <p className="pk-now"><strong>${sale ? firstVisit(item.price) : item.price}</strong></p>
         <p className="pk-txt"><b>{sale ? `First visit with ${OFFER!.code}` : item.name}</b><span>{sale ? `Regular $${item.price}, ` : ''}{item.time}{look.items.length > 1 ? `. ${item.text}` : ''}</span></p>
       </div>
-      <div id="hero-cta"><Book id={item.id} className="btn btn-lg btn-wide" label={`Book ${item.name} on Square`}><Icon name="cal" />{label(item)}</Book></div>
+      <div id="hero-cta"><Book id={item.id} choice={touched ? 'chosen' : 'default'} className="btn btn-lg btn-wide" label={`Book ${item.name} on Square`}><Icon name="cal" />{label(item)}</Book></div>
       <p className="pk-note">{sale && <>Square shows ${item.price}. Put <b>{OFFER!.code}</b> in the note.<br /></>}$0 due today. Cancel until 24 hours before.</p>
     </div>
   )
@@ -74,12 +74,12 @@ export function PickPanel() {
 /** Books the chosen service. Nothing chosen yet: opens the list. */
 export function BookPicked({ className = 'btn btn-lg' }: { className?: string }) {
   const { item, touched, choose } = usePick()
-  if (!touched) return <button type="button" className={className} onClick={choose}><Icon name="cal" />Choose and book</button>
-  return <Book id={item.id} className={className} label={`Book ${item.name} on Square`}><Icon name="cal" />{label(item)}</Book>
+  if (!touched) return <button type="button" data-list="" className={className} onClick={choose}><Icon name="cal" />Choose and book</button>
+  return <Book id={item.id} choice="chosen" className={className} label={`Book ${item.name} on Square`}><Icon name="cal" />{label(item)}</Book>
 }
 
 /** Always opens the list. */
 export function BookList({ className = 'btn', children }: { className?: string; children: ReactNode }) {
   const { choose } = usePick()
-  return <button type="button" className={className} onClick={choose}>{children}</button>
+  return <button type="button" data-list="" className={className} onClick={choose}>{children}</button>
 }

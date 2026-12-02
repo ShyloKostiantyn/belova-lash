@@ -21,8 +21,8 @@ export default function MobileBar() {
     <div className={`mbar${on ? ' on' : ''}`} aria-hidden={!on}>
       <Call className="btn btn-line" label="Call the studio"><Icon name="phone" /></Call>
       {touched
-        ? <Book id={item.id} label={`Book ${item.name} on Square`}><Icon name="cal" />Book {item.short}{item.refill ? ' refill' : ''}<small>{note}</small></Book>
-        : <button type="button" className="btn" onClick={choose}><Icon name="cal" />Choose and book{OFFER && <small>{OFFER.pct}% off first visit</small>}</button>}
+        ? <Book id={item.id} choice="chosen" label={`Book ${item.name} on Square`}><Icon name="cal" />Book {item.short}{item.refill ? ' refill' : ''}<small>{note}</small></Book>
+        : <button type="button" data-list="" className="btn" onClick={choose}><Icon name="cal" />Choose and book{OFFER && <small>{OFFER.pct}% off first visit</small>}</button>}
     </div>
   )
 }

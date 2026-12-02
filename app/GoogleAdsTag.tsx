@@ -2,6 +2,7 @@
 
 import Script from 'next/script'
 import { useEffect, useState } from 'react'
+import { GA4_ID, placeOf, serviceOf, track, trackButton, watchPage } from '@/components/track'
 
 // Tracking for Belova Lash Studio (one Google tag for Ads + GA4).
 // 1) GA4 G-51P0CXTX7K: same Measurement ID is set in iBooker, which sends the
@@ -11,12 +12,12 @@ import { useEffect, useState } from 'react'
 //    the Ads "Booking Click" conversion fire (a click, NOT a booking). iBooker links
 //    also get gclid/gbraid/wbraid/utm from the landing URL.
 // 3) tel: links: GA4 `phone_click` (a tap, not a call; diagnostics only).
+//    Other GA4 events of the page are listed in components/track.ts.
 // 4) "Website call (60s+)": Google forwarding number replaces the studio
 //    phone for visitors who came from an ad. Elements marked with
 //    data-phone-text get the new number as text, data-phone-link gets tel:.
 
 const AW_ID = 'AW-18224796865'
-const GA4_ID = 'G-51P0CXTX7K'
 const SEND_TO = 'AW-18224796865/y18iCJuDgckcEMGpofJD'
 const WEBSITE_CALL_ID = 'AW-18224796865/7oM8CMbK970dEMGpofJD'
 const STUDIO_PHONE = '+1 289 795 4370'
@@ -114,7 +115,10 @@ export default function GoogleAdsTag() {
     }
 
     function handleClick(e: MouseEvent) {
-      const link = (e.target as HTMLElement | null)?.closest?.('a') as HTMLAnchorElement | null
+      const target = e.target as HTMLElement | null
+      const button = target?.closest?.('button')
+      if (button) trackButton(button)
+      const link = target?.closest?.('a') as HTMLAnchorElement | null
       if (!link) return
       const href = link.getAttribute('href') || ''
       if (typeof window.gtag !== 'function') return
@@ -122,20 +126,24 @@ export default function GoogleAdsTag() {
       const provider = bookingProvider(href)
       if (provider) {
         decorateBookingLink(link, attribution)
-        window.gtag('event', 'booking_click', {
+        track('booking_click', {
           booking_provider: provider,
           link_text: (link.textContent || '').trim().slice(0, 60),
-          send_to: GA4_ID,
+          ...serviceOf(href.split('?')[0].split('/').pop() || ''),
+          service_choice: link.dataset.choice || 'direct',
+          placement: placeOf(link),
         })
         window.gtag('event', 'conversion', { send_to: SEND_TO })
         return
       }
 
       if (href.startsWith('tel:')) {
-        window.gtag('event', 'phone_click', {
+        track('phone_click', {
           link_text: (link.textContent || '').trim().slice(0, 60),
-          send_to: GA4_ID,
+          placement: placeOf(link),
         })
+      } else if (href.includes('maps.google.com')) {
+        track(/direction/i.test(link.textContent || '') ? 'directions_click' : 'reviews_click', { placement: placeOf(link) })
       }
     }
 
@@ -143,7 +151,9 @@ export default function GoogleAdsTag() {
     document.addEventListener('touchstart', handlePointerDown, { capture: true, passive: true })
     document.addEventListener('keydown', handlePointerDown, true)
     document.addEventListener('click', handleClick, true)
+    const stopWatching = watchPage()
     return () => {
+      stopWatching()
       document.removeEventListener('mousedown', handlePointerDown, true)
       document.removeEventListener('touchstart', handlePointerDown, true)
       document.removeEventListener('keydown', handlePointerDown, true)
