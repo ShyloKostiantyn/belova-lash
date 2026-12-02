@@ -1,15 +1,15 @@
 'use client'
 
 import Script from 'next/script'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 // Tracking for Belova Lash Studio (one Google tag for Ads + GA4).
 // 1) GA4 G-51P0CXTX7K: same Measurement ID is set in iBooker, which sends the
 //    booking funnel and `purchase` (real booking). Cross-domain linker to
 //    ibooker.online keeps the visitor/session (and the ad click) across domains.
-// 2) Booking links (iBooker, or Square as fallback): gclid/gbraid/wbraid/utm
-//    from the landing URL are added to the link; GA4 `booking_click` and the
-//    Ads "Booking Click" conversion fire (a click, NOT a booking).
+// 2) Booking links (Square since 2026-12-02, iBooker before): GA4 `booking_click` and
+//    the Ads "Booking Click" conversion fire (a click, NOT a booking). iBooker links
+//    also get gclid/gbraid/wbraid/utm from the landing URL.
 // 3) tel: links: GA4 `phone_click` (a tap, not a call; diagnostics only).
 // 4) "Website call (60s+)": Google forwarding number replaces the studio
 //    phone for visitors who came from an ad. Elements marked with
@@ -94,6 +94,12 @@ function decorateBookingLink(link: HTMLAnchorElement, attribution: Record<string
 }
 
 export default function GoogleAdsTag() {
+  // Tags only on the live domain: localhost and previews must not send hits to GA4 or Google Ads.
+  const [live, setLive] = useState(false)
+  useEffect(() => {
+    setLive(/(^|\.)belovalash\.ca$/.test(window.location.hostname))
+  }, [])
+
   useEffect(() => {
     const attribution = readAttribution()
     document
@@ -144,6 +150,8 @@ export default function GoogleAdsTag() {
       document.removeEventListener('click', handleClick, true)
     }
   }, [])
+
+  if (!live) return null
 
   return (
     <>

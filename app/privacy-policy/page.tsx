@@ -10,17 +10,17 @@ export default function PrivacyPolicy() {
   const lastUpdated = 'June 29, 2026'
 
   return (
-    <main style={{ background: '#0a1b13', minHeight: '100vh', padding: '0 0 80px' }}>
+    <main style={{ background: '#ffffff', minHeight: '100vh', padding: '0 0 80px' }}>
       {/* Header */}
       <header style={{
-        borderBottom: '1px solid rgba(201,163,95,0.15)',
+        borderBottom: '1px solid #e6e1de',
         padding: '20px 0',
-        background: 'rgba(10,27,19,0.95)',
+        background: '#ffffff',
       }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', gap: '14px' }}>
           <a href="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
-            <img src="/images/logo.png" alt="Belova Lash Studio logo" style={{ width: '40px', height: 'auto', opacity: 0.95 }} />
-            <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.4rem', color: '#f5d68f', fontWeight: 600 }}>Belova</span>
+            <img src="/img/logo-ink.png" alt="Belova Lash Studio logo" style={{ width: '40px', height: 'auto', opacity: 0.95 }} />
+            <span style={{ fontFamily: 'var(--display)', fontSize: '1.4rem', color: '#141211', fontWeight: 600 }}>Belova</span>
           </a>
         </div>
       </header>
@@ -28,25 +28,25 @@ export default function PrivacyPolicy() {
       {/* Content */}
       <div style={{ maxWidth: '820px', margin: '0 auto', padding: '60px 24px 0' }}>
         <h1 style={{
-          fontFamily: '"Cormorant Garamond", serif',
+          fontFamily: 'var(--display)',
           fontSize: 'clamp(2rem, 5vw, 3rem)',
-          color: '#c9a35f',
+          color: '#141211',
           marginBottom: '8px',
           fontWeight: 600,
         }}>
           Privacy Policy
         </h1>
-        <p style={{ color: 'rgba(245,240,230,0.5)', fontSize: '0.85rem', marginBottom: '48px' }}>
+        <p style={{ color: '#6a6461', fontSize: '0.85rem', marginBottom: '48px' }}>
           Last updated: {lastUpdated}
         </p>
 
-        <div style={{ color: 'rgba(245,240,230,0.85)', lineHeight: 1.8, fontSize: '1rem' }}>
+        <div style={{ color: '#3a3633', lineHeight: 1.8, fontSize: '1rem' }}>
 
           <Section title="1. Who We Are">
-            <p>Belova Lash Studio (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates the website <strong style={{ color: '#f5d68f' }}>belovalash.ca</strong> and provides eyelash extension services and professional lash supplies.</p>
+            <p>Belova Lash Studio (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates the website <strong style={{ color: '#141211' }}>belovalash.ca</strong> and provides eyelash extension services and professional lash supplies.</p>
             <p style={{ marginTop: '12px' }}>Studio address: 92 Lakeshore Rd E, Unit 5A, Mississauga, ON L5G 4S2, Canada<br />
-            Contact email: <a href="mailto:majgik4@gmail.com" style={{ color: '#c9a35f' }}>majgik4@gmail.com</a><br />
-            Phone: <a href="tel:+12897954370" style={{ color: '#c9a35f' }}>+1 (289) 795-4370</a></p>
+            Contact email: <a href="mailto:majgik4@gmail.com" style={{ color: '#141211' }}>majgik4@gmail.com</a><br />
+            Phone: <a href="tel:+12897954370" style={{ color: '#141211' }}>+1 (289) 795-4370</a></p>
           </Section>
 
           <Section title="2. Information We Collect">
@@ -74,11 +74,11 @@ export default function PrivacyPolicy() {
           <Section title="4. Google Services">
             <p>Our website uses the following Google services:</p>
             <ul style={{ paddingLeft: '20px', marginTop: '12px' }}>
-              <li style={{ marginBottom: '8px' }}><strong>Google Analytics</strong> — to understand how visitors use our site. Google may collect anonymised data. You can opt out via <a href="https://tools.google.com/dlpage/gaoptout" style={{ color: '#c9a35f' }} target="_blank" rel="noopener noreferrer">Google&apos;s opt-out tool</a>.</li>
+              <li style={{ marginBottom: '8px' }}><strong>Google Analytics</strong> — to understand how visitors use our site. Google may collect anonymised data. You can opt out via <a href="https://tools.google.com/dlpage/gaoptout" style={{ color: '#141211' }} target="_blank" rel="noopener noreferrer">Google&apos;s opt-out tool</a>.</li>
               <li style={{ marginBottom: '8px' }}><strong>Google Ads</strong> — to display ads about our services to relevant audiences. Google uses cookies to serve ads based on your previous visits.</li>
               <li style={{ marginBottom: '8px' }}><strong>Google Maps</strong> — embedded on our Location page to show our studio address.</li>
             </ul>
-            <p style={{ marginTop: '12px' }}>Google&apos;s privacy policy is available at <a href="https://policies.google.com/privacy" style={{ color: '#c9a35f' }} target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+            <p style={{ marginTop: '12px' }}>Google&apos;s privacy policy is available at <a href="https://policies.google.com/privacy" style={{ color: '#141211' }} target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
           </Section>
 
           <Section title="5. Cookies">
@@ -103,7 +103,7 @@ export default function PrivacyPolicy() {
               <li style={{ marginBottom: '8px' }}>Withdraw consent for us to use your information (subject to legal restrictions).</li>
               <li style={{ marginBottom: '8px' }}>File a complaint with the Office of the Privacy Commissioner of Canada.</li>
             </ul>
-            <p style={{ marginTop: '12px' }}>To exercise these rights, contact us at <a href="mailto:majgik4@gmail.com" style={{ color: '#c9a35f' }}>majgik4@gmail.com</a>.</p>
+            <p style={{ marginTop: '12px' }}>To exercise these rights, contact us at <a href="mailto:majgik4@gmail.com" style={{ color: '#141211' }}>majgik4@gmail.com</a>.</p>
           </Section>
 
           <Section title="8. Third-Party Links">
@@ -121,22 +121,22 @@ export default function PrivacyPolicy() {
           <Section title="11. Contact Us">
             <p>If you have any questions about this Privacy Policy, please contact us:</p>
             <p style={{ marginTop: '12px' }}>
-              <strong style={{ color: '#f5d68f' }}>Belova Lash Studio</strong><br />
+              <strong style={{ color: '#141211' }}>Belova Lash Studio</strong><br />
               92 Lakeshore Rd E, Unit 5A, Mississauga, ON L5G 4S2<br />
-              <a href="mailto:majgik4@gmail.com" style={{ color: '#c9a35f' }}>majgik4@gmail.com</a><br />
-              <a href="tel:+12897954370" style={{ color: '#c9a35f' }}>+1 (289) 795-4370</a>
+              <a href="mailto:majgik4@gmail.com" style={{ color: '#141211' }}>majgik4@gmail.com</a><br />
+              <a href="tel:+12897954370" style={{ color: '#141211' }}>+1 (289) 795-4370</a>
             </p>
           </Section>
 
         </div>
 
         {/* Back to site */}
-        <div style={{ marginTop: '60px', paddingTop: '32px', borderTop: '1px solid rgba(201,163,95,0.15)' }}>
+        <div style={{ marginTop: '60px', paddingTop: '32px', borderTop: '1px solid #e6e1de' }}>
           <a href="/" style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            color: '#c9a35f',
+            color: '#141211',
             textDecoration: 'none',
             fontSize: '0.9rem',
             fontFamily: '"Outfit", sans-serif',
@@ -153,13 +153,13 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <div style={{ marginBottom: '40px' }}>
       <h2 style={{
-        fontFamily: '"Cormorant Garamond", serif',
+        fontFamily: 'var(--display)',
         fontSize: '1.35rem',
-        color: '#f5d68f',
+        color: '#141211',
         fontWeight: 600,
         marginBottom: '16px',
         paddingBottom: '8px',
-        borderBottom: '1px solid rgba(201,163,95,0.15)',
+        borderBottom: '1px solid #e6e1de',
       }}>
         {title}
       </h2>
