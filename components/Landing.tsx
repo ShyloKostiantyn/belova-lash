@@ -75,7 +75,7 @@ export default function Landing({ variant = 'home' }: { variant?: Variant }) {
           <h2>How booking works</h2>
           <ol className="steps">
             <li><b>Choose your service</b><span>Tap Book, then Add. Extras on the next screen are optional.</span></li>
-            <li><b>Choose your artist</b><span>Maryna, Viki or any available artist.</span></li>
+            <li><b>Choose Maryna</b><span>Square asks who you want to see.</span></li>
             <li><b>Pick a free time</b><span>Live calendar. Leave your name, phone and email.{OFFER && ` First visit: add ${OFFER.code} to the appointment note.`}</span></li>
             <li><b>Pay at the studio</b><span>$0 due today. Cancel or reschedule until 24 hours before.</span></li>
           </ol>
@@ -101,8 +101,8 @@ export default function Landing({ variant = 'home' }: { variant?: Variant }) {
         <section className="sec artists" id="about"><div className="wrap artists-grid">
           <figure><img src="/img/studio.webp" srcSet="/img/studio-sm.webp 420w, /img/studio.webp 700w" sizes="(min-width:960px) 520px, 100vw" width={700} height={639} alt="Lash artist applying extensions to a client" loading="lazy" decoding="async" /></figure>
           <div>
-            <h2>Maryna Belova and Viki</h2>
-            <p className="lead">Maryna owns the studio. She is a lash artist and educator with over 11 years of experience. You choose your artist when you book.</p>
+            <h2>Maryna Belova</h2>
+            <p className="lead">Maryna owns the studio. She is a lash artist and educator with over 11 years of experience.</p>
             <ul className="ticks">
               <li><b>Comfort and the recliner</b> come up often in our Google reviews.</li>
               <li><b>All sets</b> are customized to your eyes.</li>
