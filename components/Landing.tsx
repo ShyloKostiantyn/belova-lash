@@ -2,9 +2,10 @@ import SiteScripts from '@/components/SiteScripts'
 
 import LocationMap, { MAPS_PLACE_URL } from '@/components/LocationMap'
 
-// Online booking: iBooker page synced with Square (bookings land in Square).
-// GoogleAdsTag adds gclid/utm and GA4 cross-domain (_gl) on click.
-const BOOKING_URL = 'https://ibooker.online/belova/location/LFDHNJ25H8FKG/services'
+// Online booking: the studio's own Square page. iBooker is off since 2026-12-02: the Square
+// Appointments plan rejects bookings from connected apps (Plus/Premium needed). Back to iBooker:
+// https://ibooker.online/belova/location/LFDHNJ25H8FKG/services (also in app/PromoModal.tsx).
+const BOOKING_URL = 'https://belova-lash-studio.square.site/'
 
 type Variant = 'home' | 'lift'
 
